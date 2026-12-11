@@ -1,5 +1,8 @@
 # Favoris Classés - extension Chrome
 
+![Apercu tableau de bord](image-1.png)
+![Apercu mode sombre](image-2.png)
+
 Affiche **tous vos favoris Chrome** sur une seule page et les **classe automatiquement par catégorie** (Développement, IA, Vidéo, Shopping, Cuisine, Administratif…). Vous pouvez reclasser un favori en un clic, créer vos propres catégories et exporter le tout.
 
 Tout reste sur votre ordinateur : aucune requête réseau, aucun compte, aucune donnée envoyée.

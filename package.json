@@ -1,0 +1,14 @@
+{
+  "name": "favoris-classes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extension Chrome qui affiche tous les favoris et les classe par catégorie.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "zip": "cd extension && zip -r ../favoris-classes.zip . -x '.*'"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

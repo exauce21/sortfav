@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mes favoris classés</title>
+    <link rel="icon" href="icons/icon-32.png" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script type="module" src="js/dashboard.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="icons/icon-48.png" alt="" width="32" height="32" />
+          <div>
+            <h1>Mes favoris</h1>
+            <p id="stats-line" class="muted">Chargement…</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Vues et catégories">
+          <p class="nav-title">Vues</p>
+          <ul id="view-list" class="nav-list"></ul>
+
+          <div class="nav-title nav-title-row">
+            <span>Catégories</span>
+            <button id="add-category" class="icon-btn ghost" type="button" title="Nouvelle catégorie" aria-label="Nouvelle catégorie"></button>
+          </div>
+          <ul id="category-list" class="nav-list"></ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="muted small">Glissez un favori sur une catégorie pour le reclasser.</p>
+          <button id="reset-categories" class="link-btn" type="button">Réinitialiser les catégories</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="toolbar">
+          <label class="search">
+            <span class="sr-only">Rechercher</span>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Rechercher un favori, un site, un dossier…" autocomplete="off" spellcheck="false" />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </label>
+
+          <div class="segmented" role="group" aria-label="Regrouper par">
+            <button type="button" data-group="category" aria-pressed="true">Catégories</button>
+            <button type="button" data-group="folder" aria-pressed="false">Dossiers</button>
+          </div>
+
+          <label class="select">
+            <span class="sr-only">Trier par</span>
+            <select id="sort">
+              <option value="title">Titre (A → Z)</option>
+              <option value="recent">Plus récents</option>
+              <option value="oldest">Plus anciens</option>
+              <option value="domain">Site</option>
+            </select>
+          </label>
+
+          <button id="export" class="btn" type="button" title="Exporter la vue actuelle au format CSV (Excel)">Exporter</button>
+        </header>
+
+        <div id="content" class="content"></div>
+      </main>
+    </div>
+
+    <div id="category-menu" class="menu" role="menu" aria-label="Changer de catégorie" hidden></div>
+
+    <dialog id="category-dialog" aria-labelledby="dialog-title">
+      <form id="category-form" method="dialog">
+        <h2 id="dialog-title">Nouvelle catégorie</h2>
+
+        <div class="field-row">
+          <label class="field field-emoji">
+            <span>Icône</span>
+            <input name="emoji" maxlength="8" required autocomplete="off" />
+          </label>
+          <label class="field field-grow">
+            <span>Nom</span>
+            <input name="label" maxlength="40" required autocomplete="off" />
+          </label>
+          <label class="field field-color">
+            <span>Couleur</span>
+            <input name="color" type="color" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Sites (un par ligne)</span>
+          <textarea name="domains" rows="4" spellcheck="false" placeholder="github.com&#10;amazon.*&#10;google.com/maps"></textarea>
+          <small>Sous-domaines inclus. « amazon.* » couvre toutes les extensions (.fr, .com…).</small>
+        </label>
+
+        <label class="field">
+          <span>Mots-clés (séparés par des virgules)</span>
+          <textarea name="keywords" rows="3" spellcheck="false" placeholder="recette, cuisine, dessert"></textarea>
+          <small>Cherchés dans le titre, l’adresse et le nom des dossiers. Accents, majuscules et pluriels ignorés.</small>
+        </label>
+
+        <footer class="dialog-actions">
+          <button id="delete-category" class="btn danger" type="button">Supprimer</button>
+          <span class="spacer"></span>
+          <button class="btn" type="submit" value="cancel" formnovalidate>Annuler</button>
+          <button class="btn primary" type="submit" value="save">Enregistrer</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
